@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.bak
+*.dump
+*.backup
+*.before-step*
+coverage/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer dashboard | FoodHub</title>
+  <link rel="stylesheet" href="/restaurant/style.css">
+  <link rel="stylesheet" href="/customer/style.css">
+  <script defer src="/customer/app.js"></script>
+<link rel="stylesheet" href="/fh8/theme.css">
+</head>
+<body>
+  <header><div class="wrap row">
+    <a class="brand" href="/">Food<span>Hub</span></a>
+    <nav><a href="/">Browse restaurants</a><a href="/donate">Donate food</a><a href="/account">My account</a></nav>
+  </div></header>
+  <main class="wrap">
+    <div class="row heading">
+      <div><h1 id="greeting">Customer dashboard</h1><p id="subtitle">Your orders, donations and delivery details</p></div>
+      <button id="refresh">Refresh</button>
+    </div>
+    <p id="notice" role="status">Loading your dashboard…</p>
+    <div id="dashboard" hidden>
+      <div id="stats">
+        <div class="stat">Active orders<b id="active"></b></div>
+        <div class="stat">Delivered orders<b id="delivered"></b></div>
+        <div class="stat">Spent on delivered orders<b id="spent"></b></div>
+        <div class="stat">Completed donations<b id="completed"></b></div>
+      </div>
+      <div class="columns">
+        <div class="activity">
+          <section class="panel">
+            <div class="row"><h2>Recent orders</h2><a href="/order">All orders →</a></div>
+            <div id="orders"></div>
+          </section>
+          <section class="panel">
+            <div class="row"><h2>Recent donations</h2><a href="/donate?view=history">My donations →</a></div>
+            <div id="donations"></div>
+          </section>
+        </div>
+        <aside class="panel">
+          <div class="cover"></div>
+          <div class="pad">
+            <div class="row"><h2>My profile</h2><button id="edit">Edit profile</button></div>
+            <h3 id="name"></h3><p id="email"></p><p id="phone"></p>
+            <div class="address"><h3>Delivery address</h3><p id="address"></p></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <dialog id="editor" aria-labelledby="formTitle">
+    <form id="profile">
+      <div class="row"><h2 id="formTitle">Edit profile</h2><button type="button" id="close" aria-label="Close">×</button></div>
+      <div id="fields">
+        <label>Full name<input name="name" required maxlength="150" autocomplete="name" autofocus></label>
+        <label>Verified email<input id="verified" type="email" readonly></label>
+        <div class="pair">
+          <label>Phone number<input name="phone" type="tel" required maxlength="20" autocomplete="tel"></label>
+          <label>City<input name="city" required maxlength="100" autocomplete="address-level2"></label>
+        </div>
+        <label>Delivery address (optional)<textarea rows="3" name="address" maxlength="400" autocomplete="street-address" placeholder="Flat, building, street, city and PIN code"></textarea></label>
+        <p>New checkouts and donation forms will use this address. Existing orders and pickup addresses stay the same.</p>
+      </div>
+      <p id="formError" role="alert"></p>
+      <div class="buttons"><button type="button" id="cancel">Cancel</button><button class="primary" id="save">Save changes</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

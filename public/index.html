@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoodHub · Explore local restaurants</title>
+<link rel="stylesheet" href="/fh8/catalog.css">
+<script defer src="/fh8/basket.js"></script>
+<script defer src="/fh8/catalog.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="/">Food<span>Hub</span></a>
+  <div class="location" id="location" hidden><i data-icon="pin"></i><select id="city" aria-label="City"></select><i data-icon="down"></i></div>
+  <nav>
+   <a href="/" id="explore"><i data-icon="compass"></i>Explore</a>
+   <a href="/order" id="orders" hidden><i data-icon="bag"></i>My orders</a>
+   <a href="/donate" id="donate"><i data-icon="hands"></i>Donate food</a>
+   <a href="/customer" id="dash" hidden><i data-icon="grid"></i>Dashboard</a>
+   <a href="/account" id="account"><i data-icon="person"></i><span>Sign in</span></a>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <section id="hero" hidden>
+  <div class="visual"><img id="featurePhoto" alt=""></div>
+  <div class="intro">
+   <h1>Good food,<br><em>close to home.</em></h1>
+   <form id="search"><i data-icon="search"></i><input type="search" id="query" maxlength="100" placeholder="Search restaurants, dishes or cuisines" aria-label="Search restaurants, dishes or cuisines"><button>Search</button></form>
+  </div>
+  <div id="feature" hidden>
+   <a id="special"><span id="dish"></span><span id="featurePrice"></span><i data-icon="arrow"></i></a>
+   <div id="switch"><button id="prev" aria-label="Previous featured dish"><i data-icon="left"></i></button><button id="next" aria-label="Next featured dish"><i data-icon="right"></i></button></div>
+  </div>
+ </section>
+ <section id="menuHead" hidden>
+  <a id="back" href="/"><i data-icon="left"></i>All restaurants</a>
+  <div class="banner">
+   <img id="cover" alt="">
+   <div><p id="cuisine"></p><h1 id="restaurant"></h1><p id="info"></p></div>
+   <a id="order" class="cta" hidden>Order from this menu →</a>
+  </div>
+ </section>
+ <section id="catalog" hidden>
+  <div class="title"><h2 id="heading"></h2>
+   <label class="sort"><i data-icon="sort"></i><select id="sort" aria-label="Sort results"></select><i data-icon="down"></i></label>
+  </div>
+  <div class="filters">
+   <div id="choices" role="group" aria-label="Filter results"></div>
+   <button id="veg" aria-pressed="false"><span class="diet"></span>Veg only</button>
+   <button id="saved" aria-pressed="false"><i data-icon="heart"></i>Saved</button>
+  </div>
+  <div id="grid"></div>
+  <div id="empty" hidden><h3 id="emptyTitle">No matches</h3><p id="hint"></p><button id="reset">Clear filters</button></div>
+ </section>
+ <div id="message" role="status">Loading restaurants…</div>
+ <section id="share" hidden>
+  <i data-icon="hands"></i>
+  <div><h2>Have food to share?</h2><p>Offer extra meals to an approved NGO in your city.</p></div>
+  <a class="cta" id="shareLink" href="/donate">Donate food <i data-icon="right"></i></a>
+ </section>
+ <div id="basket" hidden><div><b id="summary" aria-live="polite"></b><small>Before delivery and discounts</small></div><a id="review">Review order <i data-icon="right"></i></a></div>
+ <div id="toast" role="status" hidden></div>
+</main>
+</body>
+</html>

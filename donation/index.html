@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Food donations | FoodHub</title>
+<link rel="stylesheet" href="/restaurant/style.css">
+<link rel="stylesheet" href="/donation/style.css">
+<script src="/donation/app.js" defer></script>
+<link rel="stylesheet" href="/fh8/theme.css">
+</head>
+<body>
+<header><div class="wrap row"><a href="/" class="brand">Food<span>Hub</span></a>
+<nav><a id="home" href="/">Browse restaurants</a><a href="/account">My account</a></nav></div></header>
+<main class="wrap">
+<div class="row heading"><div><h1 id="title">Food donations</h1><p id="subtitle">Loading your account…</p></div><button id="refresh">Refresh</button></div>
+<div id="notice" role="status"></div>
+<div id="stats" hidden></div>
+<div id="tabs" class="tabs" hidden></div>
+<form id="offer" hidden>
+<section class="panel">
+<h2>Food details</h2>
+<label>Food type<select required name="food"></select></label>
+<div class="pair">
+<label>Quantity<input required name="quantity" maxlength="80" placeholder="10 boxes"></label>
+<label>Estimated servings<input required type="number" name="people" min="1" max="999999" placeholder="10"></label>
+</div>
+<label>Notes for the NGO (optional)<textarea rows="4" maxlength="600" name="notes" placeholder="Describe the food, preparation time, packaging and any known allergens."></textarea></label>
+<div class="contact"><h3 id="donor"></h3><p id="contact"></p><p>Your name, phone and pickup address will be visible to the assigned NGO.</p></div>
+</section>
+<section class="panel">
+<h2>Pickup details</h2>
+<label>City<input required maxlength="100" name="city" autocomplete="address-level2" placeholder="Pune"></label>
+<label>Pickup address<input required maxlength="400" name="address" placeholder="Building, street and landmark"></label>
+<div class="pair">
+<label>Pickup date<input required name="date" type="date"></label>
+<label>Time (IST)<input required name="time" type="time"></label>
+</div>
+<label>Assign to<select required name="ngo" aria-describedby="hint"></select></label>
+<p id="hint" role="status"></p>
+<p id="formError" role="alert"></p>
+<button class="primary" id="create">Submit donation</button>
+</section>
+</form>
+<section id="history" hidden>
+<div class="row toolbar"><h2 id="listTitle">Pickup requests</h2><select id="filter" aria-label="Filter by status"></select></div>
+<div id="cards" class="list"></div>
+</section>
+</main>
+<dialog id="confirm" aria-labelledby="question"><form method="dialog">
+<h2 id="question"></h2><p id="detail"></p>
+<div class="buttons"><button value="back" autofocus>Go back</button><button value="yes" id="yes" class="primary">Confirm</button></div>
+</form></dialog>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoodHub</title>
+<link rel="stylesheet" href="/restaurant/style.css">
+<script defer src="/fh8/basket.js"></script>
+<script defer src="/restaurant/app.js"></script>
+<link rel="stylesheet" href="/fh8/theme.css">
+</head>
+<body>
+<header><div class="wrap row"><a class="brand" href="/">Food<span>Hub</span></a><nav><a id="buyerHome" hidden href="/customer">Dashboard</a><a href="/">Browse restaurants</a><a href="/account">My account</a></nav></div></header>
+<main class="wrap">
+<div class="row heading"><div><h1 id="title">FoodHub</h1><p id="subtitle"></p></div><button id="refresh">Refresh</button></div>
+<div id="stats" hidden></div>
+<div class="tabs" id="tabs"></div>
+<p id="notice" role="status">Loading…</p>
+<div id="body"></div>
+</main>
+<dialog id="popup"><form id="editor"><div class="row"><h2 id="modalTitle"></h2><button type="button" id="close" aria-label="Close">×</button></div><div id="fields"></div><p id="formError" role="alert"></p><div class="buttons"><button type="button" id="cancel">Cancel</button><button class="primary" id="save">Save</button></div></form></dialog>
+</body></html>

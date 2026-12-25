@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account | FoodHub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf5;color:#231c1c;font:16px/1.48 system-ui,sans-serif}main,header{max-width:1080px;width:92%;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #e6dbcf}strong{font-size:27px;font-weight:900;letter-spacing:-1.5px}span,a,.link{color:#b33917}a,.link{font-weight:650;text-decoration:none}a:hover,.link:hover{text-decoration:underline}main{margin:38px auto;display:grid;grid-template-columns:44% 1fr;overflow:hidden;border:1px solid #eddfd3;border-radius:24px;background:white;min-height:565px}
+aside{background:linear-gradient(transparent 35%,#170c05e6),url(/images/restaurants/rest_2_cover.png) center/cover;display:flex;justify-content:flex-end;flex-direction:column;color:white;padding:40px}aside b{font: bold 39px/1.1 Georgia;letter-spacing:-1.2px}aside p{color:#ffeadd;margin-bottom:0}
+section{align-self:center;padding:42px clamp(20px,5vw,66px)}h1{font-size:34px;line-height:1.15;letter-spacing:-1.4px;margin:0 0 20px}p{margin:14px 0;color:#6e5b51;overflow-wrap:anywhere}input,button{font:inherit}button{cursor:pointer;border:none}button:disabled{opacity:.55;cursor:wait}form{display:grid;gap:15px}label{display:grid;gap:5px;font-size:14px;font-weight:600}
+input{background:white;color:#231c1c;font-weight:400;border:1px solid #d8cac0;border-radius:10px;width:100%;min-width:0;padding:11px;font-size:16px}input:focus,button:focus-visible{outline:2px solid #e86e42;outline-offset:2px}.tabs{display:flex;background:#f7f2ee;border-radius:12px;padding:4px;margin-bottom:21px}.tabs button{background:none;flex:1;color:#73594e;font-weight:600;font-size:14px;border-radius:9px;padding:9px 5px}.tabs [aria-pressed=true]{background:white;box-shadow:0 1px 5px #71371a24;color:#ad3516}
+.primary{background:#b63815;color:white;display:block;font-size:16px;font-weight:650;text-align:center;padding:13px;border-radius:11px}.link{font-size:14px;background:none;padding:2px 0}.actions{display:flex;flex-wrap:wrap;gap:15px;justify-content:space-between;margin-top:19px}#notice{font-size:14px;margin-bottom:0;color:#9a3116}#notice:empty{display:none}#notice.ok{color:#216342}.info{background:#fff3e4;padding:12px;border-radius:10px;font-size:14px}#code{font-size:22px;letter-spacing:6px}#profile{margin:20px 0}section,form,label{min-width:0}
+@media(max-width:760px){main{display:block;max-width:500px;min-height:0;margin:20px auto}aside{display:none}section{padding:28px 21px}header{font-size:14px}strong{font-size:23px}h1{font-size:28px}.tabs button{font-size:13px}input{padding:10px}}
+</style>
+<link rel="stylesheet" href="/fh8/theme.css">
+<header><a class="authBrand" href="/">Food<span>Hub</span></a><a href="/">Browse restaurants →</a></header>
+<main>
+<aside><b>Fresh from Pune.</b><p>Explore local restaurants and their menus.</p></aside>
+<section>
+<h1 id="heading">Your account</h1>
+<div class="tabs" id="roles" aria-label="Account type"></div>
+<div id="content"></div>
+<div class="actions" id="actions"></div>
+<p role="status" id="notice">Checking your session…</p>
+</section>
+</main>
+<script src="/account.js"></script>
+</html>

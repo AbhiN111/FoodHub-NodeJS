@@ -1,0 +1,22 @@
+{
+  "name": "foodhub",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file=.env start.js",
+    "test": "node --env-file=.env --test tests/check.test.js",
+    "db:setup": "node --env-file=.env database/setup.js"
+  },
+  "dependencies": {
+    "connect-pg-simple": "10.0.0",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.6",
+    "express-session": "1.19.0",
+    "nodemailer": "11.1.0",
+    "pg": "8.23.1"
+  },
+  "description": "Local restaurant ordering and food donation management in Node.js and PostgreSQL"
+}

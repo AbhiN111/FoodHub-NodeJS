@@ -1,0 +1,48 @@
+/* FoodHub 8 shared styling */
+body{background:#fcfaf6;color:#24221e}
+body header{background:#fff}
+body header .brand,.authBrand{display:inline-flex;align-items:center;color:#25231f;font-size:28px;letter-spacing:-1.55px;font-weight:900;text-decoration:none}
+body header .brand:before,.authBrand:before,.logo:before{content:"";width:36px;height:36px;background:url(/fh8/mark.svg) center/contain no-repeat;margin-right:9px}
+body header .brand span,.authBrand span,.logo span{color:#e34a22}
+body .wrap{width:min(1192px,92%);max-width:1192px}
+body header nav a{color:#2e2926;font-weight:600}
+body header nav a:hover,body a,.link{color:#ba3613}
+body header nav a[href="/account"]{padding:9px 16px;border:1px solid #e0dcd6;border-radius:30px;color:#26231f}
+body .heading{margin:36px 0 26px}
+body .primary{background:#ce3d15;border-color:#ce3d15;color:white}
+body .primary:hover{background:#a63113;color:white;text-decoration:none}
+body .panel,body article,body .paper,body .stat,body .metric{border-color:#eae4db;box-shadow:0 3px 12px #4a260007}
+body .stat:first-child,body .metric:first-child{background:linear-gradient(120deg,#281a13,#43271a);border-color:#40281a;color:#ffe3c0}
+body .stat,body .metric{border-radius:18px}
+body .stat b,body .metric b{font-variant-numeric:tabular-nums}
+body .tabs button[aria-pressed=true],body #board nav button[aria-pressed=true]{color:#bd3614;border-color:#da4620}
+body .dish img{aspect-ratio:1.88}
+body .line img{width:105px;height:88px;border-radius:13px}
+body .quantity{gap:12px}
+body .quantity button{background:#fff4ec;color:#ac3316;border-color:#f1cbb7;font-size:17px;min-width:36px}
+body #pay{padding:13px}
+body .cart h2{letter-spacing:-.8px}
+body #preview{object-fit:cover}
+body .checkout h2{font-size:24px}
+body .order h3{overflow-wrap:anywhere}
+body .address{background:#faf7f1;border:0;padding:15px;border-radius:12px}
+body .entry{padding:19px 0}
+#profile + a.primary{margin-top:20px}
+#actions:has(button:nth-child(3)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#actions:has(button:nth-child(3)) button{background:#fff8f1;border-radius:10px;padding:12px 8px}
+#actions:has(button:nth-child(3)) button:last-child{grid-column:1/-1;background:transparent}
+body:has(#roles) main{box-shadow:0 14px 46px #2e14070b}
+body:has(#roles) aside b{font-style:italic;color:#ffd08a}
+@media(max-width:660px){
+ body header .brand,.authBrand{font-size:23px}
+ body header .brand:before,.authBrand:before,.logo:before{width:27px;height:27px;margin-right:6px}
+ body header nav a[href="/account"]{padding:0;border:0}
+ body .heading{margin:24px 0 18px}
+ body .line img{width:69px;height:67px}
+ body .checkout .line>div:first-of-type{max-width:calc(100% - 90px)}
+ body .checkout h3{font-size:15px}
+ body header nav{font-size:13px}
+ body header .wrap{gap:12px}
+ body:has(#roles) header>a:last-child{font-size:12px}
+ body .heading>div{min-width:0}
+}

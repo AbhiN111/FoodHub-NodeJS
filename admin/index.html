@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoodHub | Admin</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/dashboard.js"></script>
+</head>
+<body>
+<header><div class="wrap flex"><div class="logo">Food<span>Hub</span><small>Admin</small></div><div class="flex" id="session" hidden><span id="identity"></span><button id="out">Sign out</button></div></div></header>
+<main class="wrap">
+<p role="status" id="notice">Opening FoodHub…</p>
+<section id="gate" hidden>
+<div class="image"></div>
+<form id="credentials">
+<h1 id="title">Admin sign in</h1>
+<p id="hint"></p>
+<label id="codeBox">Setup code<input name="code" maxlength="24" autocomplete="one-time-code" spellcheck="false"></label>
+<label id="nameBox">Full name<input name="name" maxlength="100" autocomplete="name"></label>
+<label>Email<input required name="email" type="email" maxlength="254" autocomplete="username"></label>
+<label>Password<input required type="password" name="password" maxlength="128" autocomplete="current-password"></label>
+<button class="primary" id="enter">Sign in</button>
+</form>
+</section>
+<section id="board" hidden>
+<div class="flex heading"><h1>Admin dashboard</h1><button id="refresh">Refresh</button></div>
+<div id="stats"></div>
+<nav id="tabs" aria-label="Dashboard views"></nav>
+<section class="paper">
+<div id="tools" class="flex">
+<h2 id="sectionTitle">Applications</h2>
+<div class="controls">
+<select id="role" aria-label="Account type"><option value="">All types</option><option value="restaurant">Restaurants</option><option value="ngo">NGOs</option></select>
+<select id="filter" aria-label="Review status"><option>Pending</option><option>Approved</option><option>Rejected</option><option>Revoked</option><option value="">All statuses</option></select>
+<input type="search" id="search" placeholder="Search" aria-label="Search this view">
+</div></div>
+<div id="content"></div>
+</section>
+</section>
+</main>
+<dialog id="decision"><form id="review"><h2 id="question"></h2><p id="description"></p><div class="buttons"><button type="button" id="cancel">Cancel</button><button id="confirm" class="primary">Confirm</button></div></form></dialog>
+</body></html>
