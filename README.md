@@ -6,7 +6,53 @@ FoodHub connects customers, restaurants and local NGOs. Customers can order meal
 
 The project moves a PHP and MySQL application to **Node.js, Express and PostgreSQL**. The interface uses HTML, CSS and vanilla JavaScript. One command starts the main site and a separate admin dashboard.
 
-[Local setup](#local-setup) · [Demo walkthrough](#demo-walkthrough) · [Tests](#tests) · [Code guide](#code-guide)
+[Screenshots](#screenshots) · [Local setup](#local-setup) · [Demo walkthrough](#demo-walkthrough) · [Tests](#tests) · [Code guide](#code-guide)
+
+![FoodHub homepage with search, cuisine filters and three Pune restaurants](docs/screenshots/explore.png)
+
+## Screenshots
+
+Open a section to see the full screens. These examples use fictional accounts and orders in a local demo database.
+
+<details>
+<summary><strong>Customer · Choose dishes and review a bill</strong></summary>
+
+The Dum House menu shows prices and dietary labels for each dish.
+
+![Dum House menu with chicken, mutton and vegetarian biryani](docs/screenshots/menu.png)
+
+A customer selects two dishes and enters `FEAST20`. The ₹84 discount brings the total to ₹376 including delivery.
+
+![Checkout showing the two selected dishes, coupon and final total](docs/screenshots/checkout.png)
+
+</details>
+
+<details>
+<summary><strong>Restaurant · Manage the menu and monitor orders</strong></summary>
+
+The restaurant can change availability, edit dishes and check active orders in one place.
+
+![Restaurant dashboard with three available dishes and one active order](docs/screenshots/restaurant.png)
+
+</details>
+
+<details>
+<summary><strong>NGO · Review a food pickup</strong></summary>
+
+The NGO can check the estimated servings, pickup location and collection time before accepting a request.
+
+![NGO dashboard with a pending donation of 15 meal boxes and 10 previously completed servings](docs/screenshots/ngo.png)
+
+</details>
+
+<details>
+<summary><strong>Administrator · Review partner applications</strong></summary>
+
+The administrator can filter applications and review each restaurant or NGO before granting access.
+
+![Admin dashboard with an NGO and a restaurant awaiting review](docs/screenshots/admin.png)
+
+</details>
 
 ## What each user can do
 
