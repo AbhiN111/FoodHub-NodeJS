@@ -1,41 +1,67 @@
 # FoodHub
 
-FoodHub is a local food ordering and surplus food donation application. A customer can order a meal, a restaurant can manage the menu and fulfil orders, and an approved NGO can collect a donation. An administrator reviews organisations and monitors activity.
+**Food ordering and surplus food donations in Pune**
 
-This version migrates the backend from PHP and MySQL to **Node.js, Express and PostgreSQL**. The frontend uses HTML, CSS and browser JavaScript. It runs locally with no PHP server, MySQL import, frontend build step or payment provider. The database includes a fictional Pune catalog for testing.
+FoodHub connects customers, restaurants and local NGOs. Customers can order meals and track delivery. When a restaurant or customer has food to share, they can arrange a pickup with a verified, approved NGO in the same city.
 
-## Run with your working FoodHub database
+The project moves a PHP and MySQL application to **Node.js, Express and PostgreSQL**. The interface uses HTML, CSS and vanilla JavaScript. One command starts the main site and a separate admin dashboard.
 
-If you already completed Phase 8, use the same PostgreSQL database. Leave the old project in place. Stop any running FoodHub servers with Ctrl+C and keep the PostgreSQL service running. Extract the ZIP into a separate folder and open the folder containing package.json in VS Code.
+[Local setup](#local-setup) · [Demo walkthrough](#demo-walkthrough) · [Tests](#tests) · [Code guide](#code-guide)
 
-Open **Terminal → New Terminal → Command Prompt**. If your earlier folder is in Downloads, run each line separately from the new folder.
+## What each user can do
+
+| Role | Main actions |
+| --- | --- |
+| Customer | Search by dish or cuisine, filter vegetarian options, save restaurants, apply coupons and track orders. |
+| Restaurant | Organise the menu, update availability, fulfil orders, view delivered sales and offer surplus food. |
+| NGO | Review assigned pickups, accept donations, record collection and see estimated servings completed. |
+| Administrator | Approve restaurants and NGOs, review decisions and monitor orders and donations. |
+
+## How it works
+
+- **Order accuracy.** Express reads prices and availability from PostgreSQL during checkout. It calculates the bill and saves the order and its items in one transaction. Each item keeps its original name and price even if the menu changes later.
+- **Donation assignment.** A donor can select an eligible NGO or request automatic assignment. FoodHub chooses the approved, verified NGO in the pickup city with the fewest open requests. The lowest NGO ID breaks a tie.
+- **Account access.** The server hashes passwords with scrypt and stores sessions in PostgreSQL. New restaurants and NGOs need verification and admin approval before they can use their dashboards.
+
+## Local setup
+
+Tested with Node.js 24, npm and PostgreSQL 15 on Windows. The commands below use Command Prompt. No PHP server or MySQL import is required.
+
+**Already configured?** Start PostgreSQL, open a terminal in the folder containing `package.json` and run `npm start`. Keep the terminal open. There is no need to repeat the first-time setup.
+
+### 1. Get the code
 
 ```bat
-copy /-Y "%USERPROFILE%\Downloads\FoodHub-Step1\FoodHub-Step1\.env" .env
+git clone https://github.com/AbhiN111/FoodHub-NodeJS.git
+cd FoodHub-NodeJS
 npm ci
-npm test
-npm start
 ```
 
-If a local .env is already present, keep it. If the old project is elsewhere, copy its .env into the new project root using File Explorer. It contains your database credentials. Keep it private. No earlier setup scripts are needed.
+If you downloaded a ZIP, extract it, open the folder containing `package.json` and run `npm ci` there.
 
-The two folders now use the same records. Saving, deleting or approving something in either copy affects the shared database. The old folder is a code backup only. Use pgAdmin's database backup feature if you also need an independent data backup.
+### 2. Create the database
 
-## First run on a new computer
+In pgAdmin, connect to your local PostgreSQL server with an administrator account.
 
-Use Node.js 24 with npm and PostgreSQL 15. The project uses the Node --env-file option. Internet access is needed for the initial npm package installation.
+1. Under **Login/Group Roles**, create a role named `foodhub_app`. Give it a unique password, enable **Can login** and leave superuser privileges off.
+2. Under **Databases**, create `foodhub_step1` and set its owner to `foodhub_app`.
+3. If either already exists, check the existing configuration before making changes.
 
-1. In pgAdmin connect as a database administrator. Under Login/Group Roles create a login named foodhub_app with a private password. Enable Can login and leave superuser privileges off.
-2. Create a database named foodhub_step1 owned by foodhub_app. If that name is already in use, inspect the existing database before continuing.
-3. In the directory with package.json run the following.
+Keep these exact names. [The connection settings](db.js) restrict this demo to a local database with this role and database name.
+
+### 3. Configure the application
+
+From the project root, create the local settings file only if it is missing.
 
 ```bat
-npm ci
-copy .env.example .env
+if not exist .env copy .env.example .env
 ```
 
-4. Edit .env in VS Code. Replace the password placeholder with the password of the foodhub_app database login. Check the PostgreSQL host and port. Keep .env outside public.
-5. Run these commands one at a time.
+Open `.env` and set `PGPASSWORD` to the password for `foodhub_app`. Check that `PGHOST` and `PGPORT` match your local PostgreSQL server. The defaults are `127.0.0.1` and `5432`. Keep credentials in `.env` and leave [the template](.env.example) free of secrets.
+
+### 4. Set up the tables, test and start
+
+Run each command separately. Resolve any errors before continuing.
 
 ```bat
 npm run db:setup
@@ -43,67 +69,71 @@ npm test
 npm start
 ```
 
-The setup command creates the foodhub_demo schema inside an existing database. It creates 12 tables and seeds three restaurants, nine dishes and three coupon codes. If the schema exists, the command checks its structure and leaves the existing rows in place. It stops on missing required columns. No database dump is included.
+On a fresh database, setup creates the `foodhub_demo` schema with 12 tables, three sample restaurants, nine dishes and three coupons. If the schema already exists, setup checks its structure and leaves the records in place.
 
-## Open the application
-
-Keep the terminal running and use 127.0.0.1 consistently in the browser.
-
-| Screen | Local address |
+| Open in your browser | Purpose |
 | --- | --- |
-| Restaurants and menus | http://127.0.0.1:3000/ |
-| Account and registration | http://127.0.0.1:3000/account |
-| Customer dashboard | http://127.0.0.1:3000/customer |
-| Order history | http://127.0.0.1:3000/order |
-| Restaurant dashboard | http://127.0.0.1:3000/restaurant |
-| Donate food | http://127.0.0.1:3000/donate |
-| NGO dashboard | http://127.0.0.1:3000/ngo |
-| Admin dashboard | http://127.0.0.1:3001/admin |
+| [FoodHub](http://127.0.0.1:3000/) | Explore restaurants and menus |
+| [Account](http://127.0.0.1:3000/account) | Register or sign in |
+| [Admin](http://127.0.0.1:3001/admin) | Set up the first administrator and review applications |
 
-**Later starts** only require PostgreSQL and npm start. Ctrl+C stops both web servers. Restarting signs you out with the default session settings. Your records stay in PostgreSQL.
+Press **Ctrl+C** to stop both servers. With the default settings, restarting signs users out. Orders, accounts and donations remain in PostgreSQL.
 
-## Try the main workflows
+## Demo walkthrough
 
-1. On an empty database, open the admin page and create the first administrator using the temporary setup code printed in the terminal. It expires after 10 minutes. Keep this code private. If an administrator already exists, use the existing admin credentials.
-2. On the account page choose Customer, Restaurant or NGO, then Create account. Use fictional details. The default local mode prints the six-digit verification code in the terminal. Enter it in the same browser session within ten minutes. Each restaurant and NGO needs admin approval after verification.
-3. The sample restaurants are for catalog testing. To manage the order from both sides, register and approve a restaurant you control. Add a category and a dish. Use an Incognito window for the other account.
-4. As a customer, save an address, search the catalog, add to your basket and review the total. The server checks the current prices and coupon before saving the order. The final Place order button creates a local cash-on-delivery record. There is no online payment processing.
-5. As the restaurant, confirm an order, start preparing it, send it for delivery and mark it delivered. Only delivered orders contribute to spending and sales.
-6. As a customer or restaurant, offer food for a future pickup. Choose an approved NGO in the same city or automatic assignment. Automatic assignment picks a matching NGO with the fewest open requests, breaking ties by ID. No GPS or live distance calculation is used.
-7. As the NGO, accept the assigned donation, mark it picked up, then mark it completed. Refresh the donor's history to see the update. The demo allows early handoffs after a warning. No external organisation is contacted.
+### Check a bill without placing an order
 
-Saved restaurants stay in local browser storage, separated by account. Basket quantities stay in the current browser tab per customer and restaurant. Login sessions use PostgreSQL. Menu edits leave the original order item names, prices and delivery address intact.
+Register a customer using fictional details. Enter the verification code printed in the server terminal. Open **Dum House**, select **Order from this menu** and add one Chicken Biryani and one Veg Biryani. Apply `FEAST20` and review the total.
 
-## Project layout
+| Sample bill | Amount |
+| --- | ---: |
+| Chicken Biryani + Veg Biryani | ₹240 + ₹180 |
+| Delivery | ₹40 |
+| Discount of 20% on the dishes | −₹84 |
+| **Order total** | **₹376** |
 
-| Path | Purpose |
+Stop before **Place order** if you only want to check the calculation.
+
+### Complete an order or donation
+
+1. On a fresh database, open the admin page and use the temporary setup code from the terminal to create the first administrator. If one already exists, sign in with that account.
+2. Register a restaurant and an NGO in Pune. Verify both accounts and approve them from the admin dashboard. Use a separate browser profile or a private window to work with two roles at once.
+3. **Order** — Add a category and dish as the restaurant. Order that dish as a customer, then use the restaurant dashboard to move the order through delivery. Check the customer's history and the restaurant's delivered sales.
+4. **Donation** — Offer 10 packed meals for a future pickup in Pune. As the assigned NGO, accept the request, record pickup and mark it complete. Refresh the donor's history to see the change.
+
+The sample restaurants are for browsing and pricing tests. Use your own approved restaurant to manage both sides of an order.
+
+## Tests
+
+Run `npm test` with PostgreSQL running. The six automated checks cover database structure, web assets, menu images and counts, city filtering and invalid menu IDs, dashboard access, and saved order totals. They use temporary local servers and do not place orders.
+
+See the [manual test checklist](docs/TESTING.md) for coupon calculations, mobile layouts, dashboard permissions and pickup scenarios.
+
+## Code guide
+
+| Source | Responsibility |
 | --- | --- |
-| start.js | Starts the storefront and administration servers on loopback |
-| db.js, database/ | Connection pool, schema, bootstrap and compatibility checks |
-| auth/ | Registration, OTP, sign-in, password reset and session management |
-| catalog.js, public/ | Public catalog API, homepage, search, images and menu basket |
-| customer/ | Dashboard, recent orders and profile updates |
-| restaurant/ | Menu management, checkout, pricing and order statuses |
-| donation/ | Donation requests, NGO matching and pickup transitions |
-| admin/ | Separate admin application, approvals and review history |
-| tests/ | Read-only checks for the configured database and HTTP routes |
+| [start.js](start.js) | Checks the database and starts both HTTP servers |
+| [database/](database/) and [db.js](db.js) | Database schema, sample data, connection pool and setup checks |
+| [auth/](auth/) | Registration, verification, password recovery and sessions |
+| [public/](public/) and [catalog.js](catalog.js) | Restaurant search, menu browsing and catalog API |
+| [customer/](customer/) | Customer dashboard and delivery profile |
+| [restaurant/](restaurant/) | Menu management, checkout, pricing and order status |
+| [donation/](donation/) | NGO selection and pickup workflow |
+| [admin/](admin/) | Approvals, review history and activity summaries |
+| [tests/](tests/) | Automated checks |
 
-## Checks and troubleshooting
+## Troubleshooting
 
-Run npm test from the project root. It starts temporary loopback listeners and checks schema compatibility, public assets, catalog counts, images, menu IDs, session requirements and saved purchase totals. It makes no sample purchases or account registrations. See [Manual checks](docs/TESTING.md) for browser scenarios.
-
-| Symptom | Action |
+| Symptom | What to check |
 | --- | --- |
-| No package.json | Open the extracted directory that contains start.js and package.json. |
-| Password authentication failed | Verify the foodhub_app login and .env password in private. |
-| Connection refused on the database port | Check postgresql-x64-15 in Windows Services and PGPORT in .env. |
-| A web port is busy | Stop the earlier FoodHub server. One terminal can run both ports with npm start. |
-| Missing foodhub_demo columns | Check the database name. Use setup for a new database only. Keep any partial older schema for inspection. |
-| Donation button disabled | Check that the NGO is verified, approved and registered in the pickup city. |
-| Old page still visible | Press Ctrl+F5 once after switching project folders. |
+| Database connection refused | Start the PostgreSQL service and check `PGPORT`. |
+| Password authentication failed | Check the password for `foodhub_app` in `.env`, then restart the app. |
+| Web port already in use | Stop the previous FoodHub process before running `npm start` again. |
+| No NGO available | Check the pickup city, verification and admin approval, then refresh. |
 
-## Scope and sharing
+## Demo limits
 
-This is a local demonstration with terminal OTPs, loopback HTTP, in-memory challenges and cash-on-delivery simulation. Do not expose either listener publicly. For a hosted release, configure HTTPS and secure cookies, production secrets, durable verification and rate limits, a mail provider, upload validation and operational monitoring. Assess privacy policies and image usage rights before publishing.
+Both servers listen on the local computer. Verification codes appear in the terminal by default. Checkout simulates cash on delivery. No payment is processed, no driver is dispatched and no external NGO is contacted.
 
-Keep .env, setup codes, OTPs, real contact details, logs, database exports and node_modules out of Git. Commit package-lock.json for reproducible installs. Review [the project checklist](docs/GITHUB.md) before sharing.
+Use fictional data. Keep passwords, verification codes, personal details and database backups out of Git and screenshots. Review the [sharing checklist](docs/GITHUB.md) before publishing. A public deployment would need additional work on HTTPS, secure cookies, verification, rate limits and monitoring.
